@@ -85,4 +85,20 @@ lattice and editorial washes continue to use the original procedural engine.
   visibility and parallax. It idles itself when the page settles.
 - `prefers-reduced-motion` is respected: reveals resolve immediately and each
   dot field renders a single settled frame instead of animating.
-- App Store / Google Play links are inert placeholders.
+
+## App downloads, App Links and privacy
+
+- **Store rows** (`src/lib/stores.ts`): Google Play and the App Store show "Coming soon"
+  as plain text until they're live. When the Play listing is published, set
+  `ANDROID_LIVE = true`; the Google Play rows on the home page and on `/app` then link to
+  `https://play.google.com/store/apps/details?id=com.foursets.app` in a new tab.
+- **Android App Links**: `public/.well-known/assetlinks.json` lets the app
+  (`com.foursets.app`) open `https://foursets.pages.dev/app/...` links. It lists the debug
+  certificate's SHA-256; add the release / Play App Signing fingerprint to the same array
+  when there is one. `public/_headers` serves it as `application/json`.
+- **`/app`** (`app.html`): the fallback page for people without the app.
+  `public/_redirects` rewrites every `/app/*` path to it.
+- **`/privacy`** (`privacy.html`): renders `src/content/privacy.md`, a verbatim copy of
+  `docs/PRIVACY.md` from the app repository (only the "Draft for review" note is hidden).
+  To update it, copy the new file over `src/content/privacy.md`. Bracketed fields such as
+  `[date]` stay highlighted on the page until they're filled in.

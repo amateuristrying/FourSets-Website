@@ -1,10 +1,8 @@
 import { useReveal } from '../lib/hooks';
+import { APP_STORE, GOOGLE_PLAY } from '../lib/stores';
+import StoreRow from './StoreRow';
 
-/** Store links are placeholders: the product is a design exercise. */
-const STORES = [
-  { name: 'App Store', platform: 'iOS 17+', href: '#' },
-  { name: 'Google Play', platform: 'Android 12+', href: '#' },
-];
+const STORES = [APP_STORE, GOOGLE_PLAY];
 
 export default function Downloads() {
   const { ref, className } = useReveal(0.16);
@@ -29,20 +27,7 @@ export default function Downloads() {
 
         <ul className="dl__list">
           {STORES.map((s, i) => (
-            <li key={s.name} className="dl__row line" style={{ '--i': 3 + i } as React.CSSProperties}>
-              <a
-                href={s.href}
-                className="dl__link"
-                onClick={(e) => e.preventDefault()}
-              >
-                <span className="rule wipe" />
-                <span className="dl__name">{s.name}</span>
-                <span className="mono dl__platform">{s.platform}</span>
-                <span className="dl__arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
-            </li>
+            <StoreRow key={s.name} store={s} index={3 + i} />
           ))}
         </ul>
 

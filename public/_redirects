@@ -1,0 +1,3 @@
+# App Links fallback: any https://foursets.pages.dev/app/... link opens the /app page
+# for people who don't have the app installed. 200 = rewrite, the URL stays as it is.
+/app/*  /app  200

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.foursets.app",
+      "sha256_cert_fingerprints": [
+        "E3:B8:BC:F0:FF:BD:09:56:E7:B1:0E:F1:BF:63:65:0B:10:BF:86:B4:BF:B8:4B:5C:DF:BD:75:1A:7A:54:EB:3F"
+      ]
+    }
+  }
+]

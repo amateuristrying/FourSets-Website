@@ -420,6 +420,23 @@
   color: var(--ink-38);
 }
 
+/* A store the app isn't on yet: plain text, no arrow, no hover. */
+.dl__link.is-soon {
+  cursor: default;
+}
+
+.dl__link.is-soon .dl__name {
+  color: var(--ink-55);
+}
+
+.dl__soon {
+  padding: 0.5em 0.9em 0.45em;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  color: var(--ink-55);
+  white-space: nowrap;
+}
+
 /* ---------------------------------------------------------------- footer */
 
 .footer {

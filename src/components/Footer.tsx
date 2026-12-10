@@ -1,13 +1,24 @@
 import Wordmark from './Wordmark';
 import { NAV_LINKS } from './Nav';
 
-export default function Footer() {
+interface Props {
+  /** False on standalone pages (/privacy, /app): section links then lead back to the home page. */
+  home?: boolean;
+}
+
+export default function Footer({ home = true }: Props) {
+  const base = home ? '' : '/';
+
   return (
     <footer className="footer">
       <div className="shell footer__inner">
         <span className="rule" />
         <div className="footer__cols">
-          <a className="footer__mark" href="#top" aria-label="FourSets — back to top">
+          <a
+            className="footer__mark"
+            href={home ? '#top' : '/'}
+            aria-label={home ? 'FourSets — back to top' : 'FourSets — home'}
+          >
             <Wordmark />
           </a>
 
@@ -15,11 +26,16 @@ export default function Footer() {
             <ul className="footer__links">
               {NAV_LINKS.map((l) => (
                 <li key={l.id}>
-                  <a className="link" href={`#${l.id}`}>
+                  <a className="link" href={`${base}#${l.id}`}>
                     {l.label}
                   </a>
                 </li>
               ))}
+              <li>
+                <a className="link" href="/privacy">
+                  Privacy policy
+                </a>
+              </li>
             </ul>
           </nav>
 
