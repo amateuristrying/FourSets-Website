@@ -420,6 +420,17 @@
   color: var(--ink-38);
 }
 
+.dl__notes {
+  display: grid;
+  gap: 1.6em;
+}
+
+/* A direct download nudges down instead of out. */
+.dl__link--file:hover .dl__arrow,
+.dl__link--file:focus-visible .dl__arrow {
+  transform: translate3d(0, 0.22em, 0);
+}
+
 /* A store the app isn't on yet: plain text, no arrow, no hover. */
 .dl__link.is-soon {
   cursor: default;

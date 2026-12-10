@@ -28,7 +28,11 @@ test('assetlinks.json declares the FourSets app for App Links', () => {
   assert.deepEqual(link.relation, ['delegate_permission/common.handle_all_urls']);
   assert.equal(link.target.namespace, 'android_app');
   assert.equal(link.target.package_name, 'com.foursets.app');
-  assert.ok(link.target.sha256_cert_fingerprints.length >= 1);
+  // The release key (website APK) and the debug key (local test installs).
+  assert.deepEqual(link.target.sha256_cert_fingerprints.map((f) => f.slice(0, 11)), [
+    '64:AB:7C:27',
+    'E3:B8:BC:F0',
+  ]);
   for (const fp of link.target.sha256_cert_fingerprints) {
     assert.match(fp, /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/, `fingerprint ${fp}`);
   }

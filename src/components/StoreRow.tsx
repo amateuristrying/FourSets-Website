@@ -14,6 +14,22 @@ interface Props {
 export default function StoreRow({ store, index }: Props) {
   const style = { '--i': index } as React.CSSProperties;
 
+  if (store.live && store.href && store.download) {
+    return (
+      <li className="dl__row line" style={style}>
+        <a href={store.href} className="dl__link dl__link--file">
+          <span className="rule wipe" />
+          <span className="dl__name">{store.name}</span>
+          <span className="mono dl__platform">{store.platform}</span>
+          <span className="dl__arrow" aria-hidden="true">
+            ↓
+          </span>
+          <span className="vh"> (downloads the app file)</span>
+        </a>
+      </li>
+    );
+  }
+
   if (store.live && store.href) {
     return (
       <li className="dl__row line" style={style}>

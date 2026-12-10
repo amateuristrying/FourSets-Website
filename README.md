@@ -88,14 +88,18 @@ lattice and editorial washes continue to use the original procedural engine.
 
 ## App downloads, App Links and privacy
 
+- **Android APK** (`src/lib/stores.ts`): a direct download of
+  `https://github.com/amateuristrying/FourSets/releases/latest/download/foursets-android.apk`,
+  the signed APK from the app repo's newest release. Pushing an `android-v*` tag there
+  publishes a new one, and this link follows it with no website change.
 - **Store rows** (`src/lib/stores.ts`): Google Play and the App Store show "Coming soon"
   as plain text until they're live. When the Play listing is published, set
   `ANDROID_LIVE = true`; the Google Play rows on the home page and on `/app` then link to
   `https://play.google.com/store/apps/details?id=com.foursets.app` in a new tab.
 - **Android App Links**: `public/.well-known/assetlinks.json` lets the app
-  (`com.foursets.app`) open `https://foursets.pages.dev/app/...` links. It lists the debug
-  certificate's SHA-256; add the release / Play App Signing fingerprint to the same array
-  when there is one. `public/_headers` serves it as `application/json`.
+  (`com.foursets.app`) open `https://foursets.pages.dev/app/...` links. It lists the release
+  key (website APK) and the debug key (local test installs); add the Play App Signing
+  fingerprint to the same array if Google Play ends up signing with a different key. `public/_headers` serves it as `application/json`.
 - **`/app`** (`app.html`): the fallback page for people without the app.
   `public/_redirects` rewrites every `/app/*` path to it.
 - **`/privacy`** (`privacy.html`): renders `src/content/privacy.md`, a verbatim copy of

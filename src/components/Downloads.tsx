@@ -1,8 +1,8 @@
 import { useReveal } from '../lib/hooks';
-import { APP_STORE, GOOGLE_PLAY } from '../lib/stores';
+import { ANDROID_APK, APK_HINT, APP_STORE, GOOGLE_PLAY } from '../lib/stores';
 import StoreRow from './StoreRow';
 
-const STORES = [APP_STORE, GOOGLE_PLAY];
+const STORES = [ANDROID_APK, GOOGLE_PLAY, APP_STORE];
 
 export default function Downloads() {
   const { ref, className } = useReveal(0.16);
@@ -31,9 +31,14 @@ export default function Downloads() {
           ))}
         </ul>
 
-        <p className="mono dl__note line" style={{ '--i': 5 } as React.CSSProperties}>
-          Free to start · No ads · Four sets
-        </p>
+        <div className="dl__notes line" style={{ '--i': 6 } as React.CSSProperties}>
+          <p className="mono dl__note">
+            {APK_HINT}
+          </p>
+          <p className="mono dl__note">
+            Free to start · No ads · Four sets
+          </p>
+        </div>
       </div>
     </section>
   );

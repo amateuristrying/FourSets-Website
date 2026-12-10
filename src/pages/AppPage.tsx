@@ -1,5 +1,5 @@
 import { useReveal } from '../lib/hooks';
-import { GOOGLE_PLAY } from '../lib/stores';
+import { ANDROID_APK, APK_HINT, GOOGLE_PLAY } from '../lib/stores';
 import PageHead from '../components/PageHead';
 import StoreRow from '../components/StoreRow';
 import Footer from '../components/Footer';
@@ -32,12 +32,18 @@ export default function AppPage() {
           </p>
 
           <ul className="dl__list">
-            <StoreRow store={GOOGLE_PLAY} index={3} />
+            <StoreRow store={ANDROID_APK} index={3} />
+            <StoreRow store={GOOGLE_PLAY} index={4} />
           </ul>
 
-          <p className="mono dl__note line" style={{ '--i': 4 } as React.CSSProperties}>
-            Got here from a FourSets link? Install the app, then open the link again.
-          </p>
+          <div className="dl__notes line" style={{ '--i': 5 } as React.CSSProperties}>
+            <p className="mono dl__note">
+              {APK_HINT}
+            </p>
+            <p className="mono dl__note">
+              Got here from a FourSets link? Install the app, then open the link again.
+            </p>
+          </div>
         </section>
       </main>
       <Footer home={false} />
