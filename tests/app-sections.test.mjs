@@ -53,3 +53,17 @@ test('the home page runs its sections in numbered order', () => {
 test('the photo and voice meal estimate is marked as coming soon', () => {
   assert.match(read('src/components/Nutrition.tsx'), /Coming soon/);
 });
+
+test('the footer credits Sofign India and keeps the privacy link', () => {
+  const footer = read('src/components/Footer.tsx');
+  assert.match(footer, /Made by<\/span>\s*<strong>Sofign India<\/strong>/);
+  assert.match(footer, /href="\/privacy"/);
+});
+
+test('GSAP motion respects reduced motion and runs on every page', () => {
+  assert.match(read('src/lib/motion.ts'), /prefers-reduced-motion: reduce/);
+  assert.match(read('src/App.tsx'), /useScrollMotion\('home'\)/);
+  for (const page of ['src/pages/AppPage.tsx', 'src/pages/PrivacyPage.tsx']) {
+    assert.match(read(page), /useScrollMotion\('footer'\)/);
+  }
+});

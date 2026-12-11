@@ -451,59 +451,106 @@
 /* ---------------------------------------------------------------- footer */
 
 .footer {
-  padding-block-end: clamp(26px, 4vh, 48px);
+  padding-block: clamp(40px, 8vh, 110px) clamp(22px, 3.4vh, 40px);
+  overflow: hidden;
+  overflow: clip;
 }
 
 .footer__inner {
   display: grid;
-  gap: clamp(24px, 4vh, 44px);
+  gap: clamp(36px, 6vh, 80px);
 }
 
 .footer__cols {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: clamp(24px, 4vw, 80px);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr);
+  gap: clamp(28px, 5vw, 96px);
   align-items: start;
 }
 
-.footer__mark {
-  display: block;
+.footer__block {
+  display: grid;
+  gap: 18px;
+  align-content: start;
 }
 
-.footer__mark .wordmark {
-  width: clamp(120px, 14vw, 210px);
-  height: auto;
+.footer__label {
   color: var(--ink-38);
-  transition: color 0.5s var(--ease-soft);
 }
 
-.footer__mark:hover .wordmark {
-  color: var(--ink);
+.footer__blurb {
+  font-size: clamp(1.2rem, 1.9vw, 1.9rem);
+  font-weight: 700;
+  font-stretch: 106%;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  max-width: 22ch;
+}
+
+.footer__top {
+  justify-self: start;
+  color: var(--ink-55);
 }
 
 .footer__links {
   display: grid;
-  gap: 8px;
-  font-size: 0.92rem;
+  gap: 12px;
+  font-size: clamp(0.98rem, 1.1vw, 1.12rem);
   color: var(--ink-55);
 }
 
-.footer__legal {
-  text-align: right;
-  line-height: 1.7;
-  color: var(--ink-22);
+.footer__muted {
+  color: var(--ink-38);
 }
 
-@media (max-width: 680px) {
+/* The wordmark runs edge to edge as the page's last word. */
+.footer__giant {
+  display: block;
+  line-height: 0;
+  color: var(--ink);
+  transition: color 0.5s var(--ease-soft);
+}
+
+.footer__giant .wordmark {
+  width: 100%;
+  height: auto;
+}
+
+.footer__giant:hover {
+  color: var(--ink-pale);
+}
+
+.footer__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px 32px;
+  padding-block-start: clamp(14px, 2vh, 22px);
+  border-block-start: 1px solid var(--hair);
+}
+
+.footer__credit {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.8em;
+}
+
+.footer__credit strong {
+  font-size: clamp(1rem, 1.3vw, 1.3rem);
+  font-weight: 800;
+  font-stretch: 110%;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
   .footer__cols {
     grid-template-columns: 1fr 1fr;
-    row-gap: 36px;
+    row-gap: 40px;
   }
-  .footer__mark {
+  .footer__about {
     grid-column: 1 / -1;
-  }
-  .footer__legal {
-    text-align: right;
   }
 }
 

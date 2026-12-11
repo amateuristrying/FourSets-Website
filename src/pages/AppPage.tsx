@@ -3,12 +3,14 @@ import { ANDROID_APK, APK_HINT, GOOGLE_PLAY } from '../lib/stores';
 import PageHead from '../components/PageHead';
 import StoreRow from '../components/StoreRow';
 import Footer from '../components/Footer';
+import { useScrollMotion } from '../lib/motion';
 
 /**
  * /app and /app/*: where an Android App Link lands for someone who doesn't
  * have FourSets installed. With the app installed, Android opens the app instead.
  */
 export default function AppPage() {
+  useScrollMotion('footer');
   const { ref, className } = useReveal<HTMLElement>(0.05);
 
   return (

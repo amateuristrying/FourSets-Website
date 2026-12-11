@@ -4,6 +4,7 @@ import { inlineText, parseMarkdown, type Block, type Inline } from '../lib/markd
 import { useReveal } from '../lib/hooks';
 import PageHead from '../components/PageHead';
 import Footer from '../components/Footer';
+import { useScrollMotion } from '../lib/motion';
 
 /**
  * The policy is a verbatim copy of docs/PRIVACY.md from the app repository.
@@ -85,6 +86,7 @@ function heading(title: Block | undefined) {
 }
 
 export default function PrivacyPage() {
+  useScrollMotion('footer');
   const { ref, className } = useReveal<HTMLDivElement>(0.05);
   const title = HEAD.find((b) => b.type === 'h1');
 

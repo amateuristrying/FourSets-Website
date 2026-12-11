@@ -9,8 +9,11 @@ import Nutrition from './components/Nutrition';
 import DataPoints from './components/DataPoints';
 import Downloads from './components/Downloads';
 import Footer from './components/Footer';
+import { useScrollMotion } from './lib/motion';
 
 export default function App() {
+  useScrollMotion('home');
+
   return (
     <>
       <Nav />

@@ -175,6 +175,20 @@
   }
 }
 
+/*
+ * GSAP owns the reveals once it has mounted (src/lib/motion.ts). These keep the
+ * CSS primitives from fighting it: everything starts visible and untransitioned,
+ * and GSAP sets the starting state itself. The hero keeps its CSS intro.
+ */
+.gsap-on main > section:not(.hero) .reveal > .line,
+.gsap-on main > section:not(.hero) .reveal.line,
+.gsap-on main > section:not(.hero) .reveal .fade,
+.gsap-on main > section:not(.hero) .reveal .wipe {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 /* ----------------------------------------------------------------- links */
 
 .link {
