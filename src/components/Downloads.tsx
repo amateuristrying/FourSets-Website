@@ -10,7 +10,7 @@ export default function Downloads() {
   return (
     <section id="downloads" className="section downloads" ref={ref}>
       <div className={`shell dl__inner ${className}`}>
-        <p className="eyebrow line">04 — Downloads</p>
+        <p className="eyebrow line">08 — Downloads</p>
 
         <h2 className="display display--xl dl__head">
           <span className="mask-line">

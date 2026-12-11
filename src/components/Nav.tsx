@@ -8,6 +8,7 @@ export const NAV_LINKS = [
   { id: 'vision', label: 'Vision' },
   { id: 'mission', label: 'Mission' },
   { id: 'transformations', label: 'Transformations' },
+  { id: 'app', label: 'The app' },
   { id: 'downloads', label: 'Downloads' },
 ];
 

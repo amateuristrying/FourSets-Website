@@ -506,3 +506,264 @@
     text-align: right;
   }
 }
+
+/* ---------------------------------------------------- the app: shared head */
+
+.app__inner,
+.pg__inner {
+  display: grid;
+  gap: clamp(48px, 8vh, 120px);
+}
+
+.app__top {
+  display: grid;
+  gap: clamp(20px, 3vh, 40px);
+}
+
+.app__head {
+  max-width: 20ch;
+}
+
+.app__lede {
+  justify-self: end;
+  max-width: 38ch;
+}
+
+.app__label {
+  color: var(--ink-55);
+  margin-block-end: clamp(14px, 2vh, 24px);
+}
+
+@media (max-width: 860px) {
+  .app__lede {
+    justify-self: start;
+  }
+}
+
+/* -------------------------------------------------------------- progress */
+
+.pg__board {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+  gap: clamp(28px, 5vw, 96px);
+  align-items: end;
+}
+
+.pg__chart {
+  display: grid;
+  gap: 12px;
+}
+
+.pg__caption {
+  color: var(--ink-55);
+}
+
+.pg__bars {
+  display: grid;
+  grid-template-columns: repeat(30, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(2px, 0.45vw, 8px);
+  height: clamp(160px, 26vh, 280px);
+  border-block-end: 1px solid var(--hair);
+}
+
+.pg__bar {
+  display: block;
+  height: var(--h);
+  min-height: 2px;
+  background: var(--ink);
+  border-radius: 2px 2px 0 0;
+}
+
+/* Rest days keep their slot so the month reads as a calendar. */
+.pg__bar.is-rest {
+  background: var(--hair);
+}
+
+.pg__axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-22);
+}
+
+.pg__stats {
+  display: grid;
+  gap: clamp(18px, 3vh, 32px);
+}
+
+.pg__stat {
+  display: grid;
+  gap: 8px;
+  padding-block-start: clamp(12px, 1.6vw, 20px);
+  border-block-start: 1px solid var(--hair);
+}
+
+.pg__value {
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+}
+
+.pg__muscles {
+  display: grid;
+  gap: clamp(8px, 1.2vh, 14px);
+}
+
+.pg__muscle {
+  display: grid;
+  grid-template-columns: minmax(96px, 14%) 1fr 3ch;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+}
+
+.pg__muscle-name {
+  font-weight: 700;
+  font-stretch: 104%;
+  letter-spacing: -0.02em;
+  font-size: clamp(0.92rem, 1.1vw, 1.15rem);
+}
+
+.pg__track {
+  display: block;
+  height: 6px;
+  background: var(--hair-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.pg__fill {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  border-radius: inherit;
+}
+
+.pg__muscle-sets {
+  text-align: right;
+  color: var(--ink-55);
+}
+
+.pg__foot {
+  margin-block-start: clamp(16px, 2.4vh, 28px);
+  color: var(--ink-22);
+}
+
+.pg__notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 44px);
+}
+
+.pg__notes .mission__cell + .mission__cell::after {
+  inset-inline-start: calc(clamp(20px, 2.4vw, 44px) / -2);
+}
+
+@media (max-width: 860px) {
+  .pg__board {
+    grid-template-columns: 1fr;
+  }
+  .pg__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pg__notes {
+    grid-template-columns: 1fr;
+    gap: clamp(24px, 4vw, 44px);
+  }
+  .pg__notes .mission__cell + .mission__cell::after {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .pg__value {
+    font-size: clamp(2rem, 11vw, 2.8rem);
+  }
+}
+
+/* ------------------------------------------------------------- nutrition */
+
+.nu__soon {
+  display: flex;
+}
+
+.nu__today {
+  grid-template-columns: minmax(112px, 26%) 1fr;
+}
+
+.nu__copy {
+  max-width: 52ch;
+}
+
+@media (max-width: 860px) {
+  .nu__today {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* -------------------------------------------------------------- your data */
+
+.data__list {
+  display: grid;
+}
+
+.data__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(150px, 26%) 1fr;
+  gap: clamp(14px, 2vw, 34px);
+  padding-block: clamp(16px, 2.4vh, 26px);
+  align-items: baseline;
+}
+
+.data__row .rule {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+}
+
+.data__term {
+  display: grid;
+  gap: 6px;
+}
+
+.data__name {
+  font-size: clamp(1.15rem, 1.7vw, 1.8rem);
+  font-weight: 700;
+  font-stretch: 106%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.data__note {
+  color: var(--ink-38);
+}
+
+.data__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.data__item {
+  padding: 0.55em 0.95em 0.5em;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  color: var(--ink-80);
+  white-space: nowrap;
+}
+
+.data__foot {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+@media (max-width: 680px) {
+  .data__row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
