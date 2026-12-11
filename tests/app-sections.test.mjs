@@ -56,7 +56,7 @@ test('the photo and voice meal estimate is marked as coming soon', () => {
 
 test('the footer credits Sofign India and keeps the privacy link', () => {
   const footer = read('src/components/Footer.tsx');
-  assert.match(footer, /Made by<\/span>\s*<strong>Sofign India<\/strong>/);
+  assert.match(footer, /Made by<\/span>\s*<a className="link" href="https:\/\/sofign\.com" target="_blank" rel="noopener">\s*<strong>Sofign India<\/strong>/);
   assert.match(footer, /href="\/privacy"/);
 });
 

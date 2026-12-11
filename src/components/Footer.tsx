@@ -66,7 +66,10 @@ export default function Footer({ home = true }: Props) {
           <p className="mono">© MMXXVI FourSets · Movement, measured.</p>
           <p className="footer__credit">
             <span className="mono">Made by</span>
-            <strong>Sofign India</strong>
+            <a className="link" href="https://sofign.com" target="_blank" rel="noopener">
+              <strong>Sofign India</strong>
+              <span className="vh"> (opens sofign.com in a new tab)</span>
+            </a>
           </p>
         </div>
       </div>
